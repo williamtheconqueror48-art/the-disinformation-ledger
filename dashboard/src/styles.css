@@ -159,7 +159,12 @@ img { display: block; max-width: 100%; }
 }
 .mast-nav button:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .mast-nav button.active { background: var(--crimson); color: var(--paper); border-color: var(--crimson); }
-@media (max-width: 480px) { .mast-nav button { padding: 8px 10px; font-size: 10px; } }
+@media (max-width: 640px) {
+  .masthead-inner { flex-wrap: wrap; gap: 10px; }
+  .brand { flex: 1 1 auto; min-width: 0; }
+  .mast-nav { order: 3; width: 100%; }
+  .mast-nav button { flex: 1 1 0; padding: 8px 6px; font-size: 10px; }
+}
 .theme-toggle {
   display: inline-flex;
   align-items: center;
