@@ -28,10 +28,10 @@ const SHELL_PATH = "/app.html";
 // Used only when a database is intentionally not configured, such as a local
 // static preview. Production has DATABASE_URL and always uses the live query.
 const FALLBACK_KPI = {
-  total_claims: 104217,
+  total_claims: 108727,
   countries: 14,
   tracked_leaders: 493,
-  checkers: 167,
+  checkers: 177,
 };
 
 const SHELL_STYLE = `<style>
@@ -156,7 +156,7 @@ function inject(shell, kpi) {
   out = replaceAttr(out, /<meta\s+property="og:url"\s+content="[^"]*"/i, SITE_URL);
   out = replaceAttr(out, /<meta\s+property="og:image"\s+content="[^"]*"/i, IMAGE_URL);
   out = replaceAttr(out, /<meta\s+property="og:image:alt"\s+content="[^"]*"/i,
-    esc(`${SITE_NAME} — ${claims} fact-checked claims across ${kpi.countries} countries`));
+    esc(`${SITE_NAME} Intelligence layer — How a lie travels, mutates and returns. ${claims} fact-checked claims, claim genealogies, narrative river and network, India script coverage.`));
   out = replaceAttr(out, /<meta\s+name="twitter:card"\s+content="[^"]*"/i, "summary_large_image");
   out = replaceAttr(out, /<meta\s+name="twitter:title"\s+content="[^"]*"/i,
     esc(`${SITE_NAME} — Know Your Liars`));
@@ -172,7 +172,7 @@ function inject(shell, kpi) {
   if (!/name="twitter:image:alt"/i.test(out)) {
     out = out.replace(
       /(<meta\s+name="twitter:image"[^>]*>)/i,
-      `$1\n    <meta name="twitter:image:alt" content="${SITE_NAME}" />`,
+      `$1\n    <meta name="twitter:image:alt" content="${SITE_NAME} Intelligence layer — How a lie travels, mutates and returns. ${claims} fact-checked claims, claim genealogies, narrative river and network, India script coverage." />`,
     );
   }
   if (!/rel="canonical"/i.test(out)) {
