@@ -5,7 +5,7 @@ political disinformation claims across 14 countries and 493 tracked public
 figures**, every verdict attributed to a named, independent third-party
 fact-checker with a working source link.
 
-- **Base URL:** `https://disinformation-ledger.vercel.app`
+- **Base URL:** `https://the-disinformation-ledger.vercel.app`
 - **License:** Dataset is [CC-BY-NC-4.0](../LICENSE-DATA). Attribute
   *"The Disinformation Ledger — Vansh Kunal Shah"* and link back to the live
   dashboard. Non-commercial use.
@@ -31,10 +31,10 @@ Two equivalent ways to send it:
 ```bash
 # 1) Bearer header (recommended)
 curl -H "Authorization: Bearer dl_live_bb0a86eadd276c14654f52f84f73470531b2bc3e" \
-  "https://disinformation-ledger.vercel.app/api/v1/stats"
+  "https://the-disinformation-ledger.vercel.app/api/v1/stats"
 
 # 2) key query parameter
-curl "https://disinformation-ledger.vercel.app/api/v1/stats?key=dl_live_bb0a86eadd276c14654f52f84f73470531b2bc3e"
+curl "https://the-disinformation-ledger.vercel.app/api/v1/stats?key=dl_live_bb0a86eadd276c14654f52f84f73470531b2bc3e"
 ```
 
 The demo key is read-only and rate-limited. For higher limits or a dedicated
@@ -67,7 +67,7 @@ Query the claim records with filters, full-text search, and pagination.
 
 ```bash
 curl -H "Authorization: Bearer dl_live_bb0a86eadd276c14654f52f84f73470531b2bc3e" \
-  "https://disinformation-ledger.vercel.app/api/v1/claims?country=United%20States&verdict=false&limit=2"
+  "https://the-disinformation-ledger.vercel.app/api/v1/claims?country=United%20States&verdict=false&limit=2"
 ```
 
 **Response (shape)**
@@ -120,7 +120,7 @@ Aggregate counts. Accepts the same scoping filters (e.g. `country`).
 
 ```bash
 curl -H "Authorization: Bearer dl_live_bb0a86eadd276c14654f52f84f73470531b2bc3e" \
-  "https://disinformation-ledger.vercel.app/api/v1/stats?country=India"
+  "https://the-disinformation-ledger.vercel.app/api/v1/stats?country=India"
 ```
 
 Returns `total_claims`, `by_country`, `by_verdict`, and related breakdowns.
@@ -136,7 +136,7 @@ endpoint templates.
 
 ```bash
 curl -H "Authorization: Bearer dl_live_bb0a86eadd276c14654f52f84f73470531b2bc3e" \
-  "https://disinformation-ledger.vercel.app/api/v1/meta"
+  "https://the-disinformation-ledger.vercel.app/api/v1/meta"
 ```
 
 ---
@@ -153,7 +153,7 @@ Per-country shards are listed in the `shards` array of `/api/v1/meta`
 (large countries such as the United States are split into numbered parts).
 
 ```bash
-curl -L "https://disinformation-ledger.vercel.app/dataset/all.ndjson.gz" -o ledger.ndjson.gz
+curl -L "https://the-disinformation-ledger.vercel.app/dataset/all.ndjson.gz" -o ledger.ndjson.gz
 gunzip -c ledger.ndjson.gz | head -1
 ```
 
@@ -192,7 +192,7 @@ Every claim object contains these fields (`null`/empty where unavailable):
 ```python
 import requests
 
-BASE = "https://disinformation-ledger.vercel.app"
+BASE = "https://the-disinformation-ledger.vercel.app"
 KEY  = "dl_live_bb0a86eadd276c14654f52f84f73470531b2bc3e"
 H    = {"Authorization": f"Bearer {KEY}"}
 
@@ -218,7 +218,7 @@ for c in claims(country="United Kingdom", checker="Full Fact"):
 ### JavaScript (fetch)
 
 ```js
-const BASE = "https://disinformation-ledger.vercel.app";
+const BASE = "https://the-disinformation-ledger.vercel.app";
 const KEY  = "dl_live_bb0a86eadd276c14654f52f84f73470531b2bc3e";
 
 async function stats(country) {
@@ -235,7 +235,7 @@ stats("India").then(s => console.log(s.total_claims, s.by_verdict));
 
 ```bash
 KEY=dl_live_bb0a86eadd276c14654f52f84f73470531b2bc3e
-B=https://disinformation-ledger.vercel.app
+B=https://the-disinformation-ledger.vercel.app
 
 # How many false claims in the US?
 curl -s -H "Authorization: Bearer $KEY" "$B/api/v1/stats?country=United%20States" | jq '.by_verdict[0]'
@@ -252,7 +252,7 @@ curl -s -H "Authorization: Bearer $KEY" "$B/api/v1/claims?checker=Alt%20News&lim
 ## Terms of use
 
 - Attribute the Ledger and link back to
-  https://disinformation-ledger.vercel.app.
+  https://the-disinformation-ledger.vercel.app.
 - Non-commercial use only under [CC-BY-NC-4.0](../LICENSE-DATA); contact the
   maintainer for commercial licensing.
 - When you republish a verdict, **cite the `source_url`** — the verdict belongs

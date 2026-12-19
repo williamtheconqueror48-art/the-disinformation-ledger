@@ -98,8 +98,10 @@ export default async function (req, res) {
               topic_tag, platform, post_url, verdict, verdict_source, source_url, source_date,
               views, reposts, likes, claim_status, publisher, review_rating
        FROM claims
-       WHERE ingest_method = 'auto-google-factcheck'
-       ORDER BY id ASC`);
+       WHERE ingest_method LIKE 'auto-%'
+       ORDER BY id DESC
+       LIMIT 6000`);
+    overlayRows.reverse();
 
     const claims = overlayRows.map(rowToFrontClaim);
 
@@ -120,9 +122,14 @@ export default async function (req, res) {
       checkers: fc.checkers,
     };
 
+    const [fresh] = await sql.query(
+      `SELECT count(*)::int AS n,
+              max(source_date) FILTER (WHERE source_date ~ '^20[0-9]{2}-[0-9]{2}-[0-9]{2}') AS latest
+       FROM claims WHERE ingest_method LIKE 'auto-%'`);
     res.status(200).json({
       ok: true,
       generated_at: new Date().toISOString(),
+      freshness: { new_since_snapshot: fresh.n, latest_check: fresh.latest },
       kpi,
       overlay_count: claims.length,
       by_actor: byActor,

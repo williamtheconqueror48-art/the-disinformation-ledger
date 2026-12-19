@@ -16,7 +16,7 @@
 
 import { db, dbEnabled } from "./_db.js";
 
-const SITE_URL = "https://disinformation-ledger.vercel.app/";
+const SITE_URL = "https://the-disinformation-ledger.vercel.app/";
 const IMAGE_URL = `${SITE_URL}og_featured.jpg`;
 const SITE_NAME = "The Disinformation Ledger";
 // The Vite build renames its output to app.html so that "/" has no static

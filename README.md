@@ -4,7 +4,7 @@
 
 [![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-black.svg)](LICENSE)
 [![Data License: CC BY-NC 4.0](https://img.shields.io/badge/Data%20License-CC%20BY--NC%204.0-b91c1c.svg)](LICENSE-DATA)
-[![Live dashboard](https://img.shields.io/badge/Live-disinformation--ledger.vercel.app-1a1a1a.svg)](https://disinformation-ledger.vercel.app)
+[![Live dashboard](https://img.shields.io/badge/Live-the--disinformation--ledger.vercel.app-1a1a1a.svg)](https://the-disinformation-ledger.vercel.app)
 
 An open investigative-accountability database of **104,217 fact-checked
 political disinformation claims** across **14 countries** and **493 tracked
@@ -12,7 +12,7 @@ public figures**. Every verdict in this ledger is attributed to a **named,
 independent third-party fact-checker** with a working source link. We
 compile — we never adjudicate.
 
-🔗 **Live dashboard:** https://disinformation-ledger.vercel.app
+🔗 **Live dashboard:** https://the-disinformation-ledger.vercel.app
 🔌 **Free read API:** see [`docs/API.md`](docs/API.md)
 
 ![The Disinformation Ledger — Know Your Liars](dashboard/public/og-image.png)
@@ -91,15 +91,15 @@ curl) are in **[`docs/API.md`](docs/API.md)**.
 ```bash
 # Aggregate stats for one country
 curl -H "Authorization: Bearer dl_live_bb0a86eadd276c14654f52f84f73470531b2bc3e" \
-  "https://disinformation-ledger.vercel.app/api/v1/stats?country=India"
+  "https://the-disinformation-ledger.vercel.app/api/v1/stats?country=India"
 
 # Query claims with filters + full-text search
 curl -H "Authorization: Bearer dl_live_bb0a86eadd276c14654f52f84f73470531b2bc3e" \
-  "https://disinformation-ledger.vercel.app/api/v1/claims?checker=Full%20Fact&q=immigration&limit=5"
+  "https://the-disinformation-ledger.vercel.app/api/v1/claims?checker=Full%20Fact&q=immigration&limit=5"
 
 # Self-describing manifest (fields, breakdowns, endpoints, shards)
 curl -H "Authorization: Bearer dl_live_bb0a86eadd276c14654f52f84f73470531b2bc3e" \
-  "https://disinformation-ledger.vercel.app/api/v1/meta"
+  "https://the-disinformation-ledger.vercel.app/api/v1/meta"
 ```
 
 | Endpoint | Purpose |

@@ -41,19 +41,19 @@ Authorization: Bearer YOUR_KEY</pre>
 
 <h2>Examples</h2>
 <pre># All US "false"-rated claims, biggest reach first
-curl "https://disinformation-ledger.vercel.app/api/v1/claims?key=YOUR_KEY&country=United%20States&verdict=false&sort=reach&limit=50"
+curl "https://the-disinformation-ledger.vercel.app/api/v1/claims?key=YOUR_KEY&country=United%20States&verdict=false&sort=reach&limit=50"
 
 # Everything Full Fact has debunked
-curl "https://disinformation-ledger.vercel.app/api/v1/claims?key=YOUR_KEY&checker=Full%20Fact"
+curl "https://the-disinformation-ledger.vercel.app/api/v1/claims?key=YOUR_KEY&checker=Full%20Fact"
 
 # Full-text search across the corpus
-curl "https://disinformation-ledger.vercel.app/api/v1/claims?key=YOUR_KEY&q=grooming%20gangs"
+curl "https://the-disinformation-ledger.vercel.app/api/v1/claims?key=YOUR_KEY&q=grooming%20gangs"
 
 # India verdict breakdown
-curl "https://disinformation-ledger.vercel.app/api/v1/stats?key=YOUR_KEY&country=India"
+curl "https://the-disinformation-ledger.vercel.app/api/v1/stats?key=YOUR_KEY&country=India"
 
 # Discover valid filter values
-curl "https://disinformation-ledger.vercel.app/api/v1/meta?key=YOUR_KEY"</pre>
+curl "https://the-disinformation-ledger.vercel.app/api/v1/meta?key=YOUR_KEY"</pre>
 
 <h2>Record schema</h2>
 <p><span class="pill">claim_id</span><span class="pill">date_claimed</span><span class="pill">actor</span><span class="pill">country</span><span class="pill">actor_category</span><span class="pill">claim_verbatim</span><span class="pill">topic_tag</span><span class="pill">platform</span><span class="pill">post_url</span><span class="pill">archived_url</span><span class="pill">verdict</span><span class="pill">verdict_source</span><span class="pill">source_url</span><span class="pill">source_date</span><span class="pill">views</span><span class="pill">reposts</span><span class="pill">likes</span><span class="pill">claim_status</span><span class="pill">electoral_political_impact</span></p>

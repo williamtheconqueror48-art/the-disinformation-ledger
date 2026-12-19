@@ -444,6 +444,12 @@ function Home({ data, navigate, theme }) {
           </p>
           <p className="hero-mission">→ Making the fact-checks travel faster than the lies.</p>
           <KpiStrip kpi={data.kpi} />
+          {data.live_meta && data.live_meta.new_since_snapshot > 0 && (
+            <p className="hero-mission">
+              ↻ Live ledger: +{fmtInt(data.live_meta.new_since_snapshot)} checks ingested since the frozen snapshot
+              {data.live_meta.latest_check ? ` · latest check ${data.live_meta.latest_check}` : ''}
+            </p>
+          )}
         </div>
       </section>
 
@@ -591,7 +597,7 @@ function ApiPanel({ kpi }) {
             <div className="api-endpoint"><span className="api-verb">GET</span> <code>/dataset/all.ndjson.gz</code><span className="api-ep-note">bulk download · full corpus gzipped (11 MB), one JSON per line</span></div>
           </div>
 
-          <pre className="api-example">{`curl "https://disinformation-ledger.vercel.app/api/v1/claims?key=${API_KEY}&country=United%20States&verdict=false&sort=reach&limit=50"`}</pre>
+          <pre className="api-example">{`curl "https://the-disinformation-ledger.vercel.app/api/v1/claims?key=${API_KEY}&country=United%20States&verdict=false&sort=reach&limit=50"`}</pre>
 
           <p className="api-note">
             <a className="api-docs-link" href="/api" target="_blank" rel="noopener">Read the full API docs →</a>

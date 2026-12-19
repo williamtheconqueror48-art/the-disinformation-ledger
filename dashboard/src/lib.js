@@ -47,6 +47,7 @@ async function applyLiveOverlay(base) {
     return base;
   }
   if (!live || !live.ok) return base;
+  base.live_meta = live.freshness || null;
 
   // 1) Live headline KPIs (only override fields the endpoint actually returned).
   if (live.kpi) {
