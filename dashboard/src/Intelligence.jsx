@@ -12,6 +12,16 @@ function pct(n, d) {
   return `${((n / d) * 100).toFixed(1)}%`;
 }
 
+function cleanText(value) {
+  return String(value || '')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0*34;/g, '"')
+    .replace(/&apos;|&#0*39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
 function Panel({ title, sub, children, wide }) {
   return (
     <div className={'intel-panel' + (wide ? ' wide' : '')}>
@@ -172,7 +182,7 @@ function GenealogyCard({ cluster }) {
         </span>
         <span className="intel-genealogy-toggle">{open ? '−' : '+'}</span>
       </button>
-      <p>{cluster.representative_text}</p>
+      <p>{cleanText(cluster.representative_text)}</p>
       <div className="intel-tags">
         {(cluster.narrative_labels || []).slice(0, 4).map((x) => <span key={x}>{x}</span>)}
         {cluster.disagreement ? <span className="danger">checker disagreement</span> : null}
@@ -189,7 +199,7 @@ function GenealogyCard({ cluster }) {
                 <b>{m.source_date || 'undated'} · {m.verdict_source || 'unknown checker'}</b>
                 <span>{m.verdict || 'no verdict'} · {m.country || 'unknown scope'} · {m.language || 'unknown language'} · similarity {Number(m.similarity).toFixed(2)}</span>
               </div>
-              <p>{m.claim_verbatim}</p>
+              <p>{cleanText(m.claim_verbatim)}</p>
               <div className="intel-member-links">
                 {m.source_url ? <a href={m.source_url} target="_blank" rel="noopener noreferrer">Fact-check ↗</a> : null}
                 {m.post_url ? <a href={m.post_url} target="_blank" rel="noopener noreferrer">Appearance ↗</a> : null}
@@ -281,7 +291,7 @@ export default function Intelligence() {
                   <span>{a.type.replace(/_/g, ' ')}</span>
                   <h4>{a.title}</h4>
                   <p>{a.detail}</p>
-                  {a.representative_text ? <blockquote>{a.representative_text}</blockquote> : null}
+                  {a.representative_text ? <blockquote>{cleanText(a.representative_text)}</blockquote> : null}
                 </article>
               ))}
             </div>
