@@ -64,3 +64,50 @@ This project assumes **UK defamation and contempt-of-court exposure.**
 ---
 
 *This note exists before data entry so the rules are auditable. Verdicts and legally sensitive entries are drafted by the research assistant and approved by the human editor before publication.*
+
+
+## 8. Intelligence layer
+
+Derived analytics are stored separately from claim rows with
+`ledger-intelligence-1.1.0` method versioning.
+
+- **Narratives** are transparent multi-label keyword rules. Matched terms are
+  retained per claim. They are not latent topics, embeddings, prevalence
+  estimates, or proof of coordination.
+- **Genealogies** combine exact normalised-text fingerprints, specific
+  shared appearance URLs with textual corroboration, and MinHash-band or
+  rare-shingle candidates verified by shingle/token Jaccard similarity. A
+  shared appearance alone is not enough, because one post or article can
+  contain several distinct claims. URL-only and very short claims are
+  excluded from genealogy; possible cross-language links require known
+  different languages/scripts, four shared signatures and a shared number,
+  so shared proper names alone cannot chain unrelated claims. A cluster is a probable claim family. Resurgence is the
+  maximum gap between checked variants; disagreement means substantive
+  verdict buckets differ inside the family. Cross-language signature links
+  are labelled possible and kept weaker than same-language near-duplicates.
+- **Correction latency** uses positive `source_date - date_claimed` gaps
+  only. Zero gaps are excluded because much of the historical corpus copies
+  the check date into `date_claimed`; auto-ingested rows without a supplied
+  claim date are likewise excluded rather than treated as zero-day
+  corrections.
+- **Claimant attribution** separates anonymous and platform-generic actors
+  from named actors and domains. Tracked-figure aliases resolve exactly;
+  fuzzy person merges are not made silently. Every share uses
+  fact-checker-selected Ledger rows as its denominator.
+- **Language and script:** script is measured from claim text. Language is
+  named only from source URL path, checker language, or an unambiguous
+  script; Devanagari, Bengali-Assamese and Arabic-script rows remain
+  explicitly ambiguous where evidence is insufficient.
+- **Geography:** country is the Ledger/checker scope recorded at ingest, not
+  proof of claim origin. Indian state values are state names mentioned in
+  claim text, not audience geography or private-message circulation. No
+  private WhatsApp data is ingested.
+- **Evidence:** every row has a metadata hash over canonical Ledger fields.
+  A content hash exists only where the source page was fetched and sampled;
+  fetch failure or blocking is recorded as a status, never bypassed or
+  filled in.
+- **Sources:** ClaimReview daily delta is primary with CC BY-NC-SA 4.0
+  provenance. Google soft-skips as `pending_api_key` when unconfigured.
+  Duke remains `pending_registration` until terms are verified. PIB is a
+  separated `state_official` source; government rebuttals about itself are
+  not independent fact-checks.

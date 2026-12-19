@@ -99,3 +99,31 @@ Local end-to-end test on a temp Neon branch, then the user performs the live-onl
 
 ## Secrets policy
 API key + OAuth secret are gitignored and live only in Vercel/Neon env. Never committed.
+
+
+## Intelligence automation (December 2026)
+
+Production cron is daily at **16:00 UTC**, after the observed ClaimReview
+release window. `/api/cron/ingest` fails closed without `CRON_SECRET` and
+runs, in order:
+
+1. ClaimReview daily snapshot delta: range-read the release zip central
+   directory and stream only `claim_reviews.json`; keep recent Ledger-scope
+   checker countries/editions; dedupe by canonical review URL; store
+   snapshot tag, asset digest, appearances, checker country/language,
+   normalised label, raw-record hash and provenance. A truncated run does
+   not advance the snapshot tag.
+2. Google Fact Check Tools incremental search if `GOOGLE_FACTCHECK_API_KEY`
+   exists. Missing key returns a logged `pending_api_key` soft skip rather
+   than a daily 503. HTTP 429 stops the Google portion.
+3. Duke Fact-Check Insights: `pending_registration`; benchmark only, no
+   automated ingest until registration terms permit it.
+4. PIB Fact Check: `state_official`, separated, manual public-post intake
+   only; no public feed/API verified and no private WhatsApp ingestion.
+5. Enrich new rows, attach probable genealogies, refresh claimant entities
+   and evidence metadata, rebuild and save the intelligence payload.
+
+Full rebuild: `node scripts/build_intelligence.mjs [--force]
+[--evidence-sample 120]` with `DATABASE_URL` supplied through the approved
+credential flow and never printed. Tests:
+`node scripts/test_intelligence.mjs`.

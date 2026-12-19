@@ -7,6 +7,7 @@ import {
   ClaimsByCountry, ClaimsByYear, TopCheckers, TopTopics, ReachByLeader,
   VerdictDistribution, CountryDeepDive,
 } from './Charts.jsx';
+import Intelligence from './Intelligence.jsx';
 
 /* ---------------- hash routing ---------------- */
 function useHashRoute() {
@@ -24,6 +25,7 @@ function parseRoute(hash) {
   const h = hash.replace(/^#/, '');
   if (h.startsWith('/leader/')) return { view: 'leader', slug: h.slice('/leader/'.length) };
   if (h.startsWith('/claims')) return { view: 'claims' };
+  if (h.startsWith('/intelligence')) return { view: 'intelligence' };
   return { view: 'home' };
 }
 
@@ -54,6 +56,7 @@ function Masthead({ route, navigate, theme, toggleTheme }) {
         <nav className="mast-nav">
           <button className={route.view === 'home' ? 'active' : ''} onClick={() => navigate('/')}>Board</button>
           <button className={route.view === 'claims' || route.view === 'leader' ? 'active' : ''} onClick={() => navigate('/claims')}>Claims</button>
+          <button className={route.view === 'intelligence' ? 'active' : ''} onClick={() => navigate('/intelligence')}>Intelligence</button>
           <button
             className="theme-toggle"
             onClick={toggleTheme}
@@ -550,6 +553,8 @@ function Home({ data, navigate, theme }) {
         </div>
       </section>
 
+      <Intelligence />
+
       <ApiPanel kpi={data.kpi} />
     </>
   );
@@ -594,14 +599,16 @@ function ApiPanel({ kpi }) {
             <div className="api-endpoint"><span className="api-verb">GET</span> <code>/api/v1/claims</code><span className="api-ep-note">filtered query · country, actor, checker, verdict, topic, year, q, limit, offset, sort</span></div>
             <div className="api-endpoint"><span className="api-verb">GET</span> <code>/api/v1/stats</code><span className="api-ep-note">aggregate rollups · optional ?country=</span></div>
             <div className="api-endpoint"><span className="api-verb">GET</span> <code>/api/v1/meta</code><span className="api-ep-note">schema + every valid filter value</span></div>
-            <div className="api-endpoint"><span className="api-verb">GET</span> <code>/dataset/all.ndjson.gz</code><span className="api-ep-note">bulk download · full corpus gzipped (11 MB), one JSON per line</span></div>
+            <div className="api-endpoint"><span className="api-verb">GET</span> <code>/api/v1/intelligence</code><span className="api-ep-note">genealogies · narratives · claimants · India · coverage · evidence · alerts · ingestion</span></div>
+            <div className="api-endpoint"><span className="api-verb">GET</span> <code>/api/v1/snapshot</code><span className="api-ep-note">dynamic current corpus · NDJSON/CSV gzip · provenance + hashes</span></div>
+            <div className="api-endpoint"><span className="api-verb">GET</span> <code>/dataset/all.ndjson.gz</code><span className="api-ep-note">frozen historical snapshot · gzipped, one JSON per line</span></div>
           </div>
 
           <pre className="api-example">{`curl "https://the-disinformation-ledger.vercel.app/api/v1/claims?key=${API_KEY}&country=United%20States&verdict=false&sort=reach&limit=50"`}</pre>
 
           <p className="api-note">
             <a className="api-docs-link" href="/api" target="_blank" rel="noopener">Read the full API docs →</a>
-            &nbsp; Dataset licensed CC&nbsp;BY-NC&nbsp;4.0. Free for non-commercial research and journalism with attribution.
+            &nbsp; Dataset licensed CC&nbsp;BY-NC&nbsp;4.0; ClaimReview-derived rows CC&nbsp;BY-NC-SA&nbsp;4.0. Free for non-commercial research and journalism with attribution.
           </p>
         </div>
       </div>
@@ -690,6 +697,7 @@ export default function App() {
         </div>
       )}
       {route.view === 'home' && <Home data={data} navigate={navigate} theme={theme} />}
+      {route.view === 'intelligence' && <Intelligence />}
       <Footer kpi={data.kpi} />
     </>
   );

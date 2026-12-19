@@ -1,12 +1,12 @@
 # The Disinformation Ledger — Public API
 
-A free, read-only REST API over the entire ledger: **104,217 fact-checked
+A free, read-only REST API over the entire ledger: **108,727+ fact-checked
 political disinformation claims across 14 countries and 493 tracked public
 figures**, every verdict attributed to a named, independent third-party
 fact-checker with a working source link.
 
 - **Base URL:** `https://the-disinformation-ledger.vercel.app`
-- **License:** Dataset is [CC-BY-NC-4.0](../LICENSE-DATA). Attribute
+- **License:** Dataset is [CC-BY-NC-4.0](../LICENSE-DATA); ClaimReview-derived rows are CC BY-NC-SA 4.0 with per-row snapshot provenance. Attribute
   *"The Disinformation Ledger — Vansh Kunal Shah"* and link back to the live
   dashboard. Non-commercial use.
 - **Format:** JSON. Bulk dataset is gzipped NDJSON.
@@ -141,9 +141,39 @@ curl -H "Authorization: Bearer dl_live_bb0a86eadd276c14654f52f84f73470531b2bc3e"
 
 ---
 
+### `GET /api/intelligence`
+
+Dashboard intelligence payload (no key): summary, ingestion source status,
+coverage denominators, narrative river/network, checker-by-verdict matrix,
+largest/resurgent/disagreement genealogies, claimant denominators, India
+script/language/checker/state-mention/election-watch panels, evidence status,
+correction latency, alerts and methodology/limitations.
+
+### `GET /api/v1/intelligence`
+
+Detailed intelligence views. Query parameter `view` is one of `summary`,
+`genealogies`, `narratives`, `claimants`, `india`, `coverage`, `evidence`,
+`alerts`, `ingestion`, `disagreement`. Genealogies accept `q`, `sort`
+(`size`, `resurgence`, `recent`), `limit`, `offset`, and `cluster_id` to
+return every checked member variant with similarity, verdict, language and
+evidence hash. Claimants accept `type`; evidence accepts `status`.
+
+Derived labels are inference, not adjudication: narrative labels are
+transparent keyword rules; genealogy clusters are probable claim families;
+claimant shares use fact-checker-selected rows as denominators; country is
+ingest/checker scope; Indian state values are text mentions.
+
+### `GET /api/v1/snapshot`
+
+Dynamic current-corpus snapshot from Neon. Parameters: `format=ndjson|csv`,
+`gzip=1|0`, optional `country`, optional `source_type`
+(`independent_fact_checker` or `state_official`). Rows include provenance,
+checker country/language, narrative labels, language/script basis, verdict
+bucket, genealogy cluster, raw-record hash and evidence hashes.
+
 ### Bulk download
 
-The entire dataset as gzipped NDJSON (one JSON claim per line):
+The frozen historical dataset as gzipped NDJSON (one JSON claim per line):
 
 ```
 GET /dataset/all.ndjson.gz

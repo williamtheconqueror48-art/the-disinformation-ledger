@@ -33,7 +33,17 @@ export default async function (req, res) {
         claims: "/api/v1/claims?key=YOUR_KEY&country=United States&verdict=false&limit=100",
         stats: "/api/v1/stats?key=YOUR_KEY&country=India",
         meta: "/api/v1/meta?key=YOUR_KEY",
-        bulk_download: "/dataset/all.ndjson.gz",
+        intelligence: "/api/v1/intelligence?key=YOUR_KEY&view=summary",
+        intelligence_views: ["summary", "genealogies", "narratives", "claimants", "india", "coverage", "evidence", "alerts", "ingestion", "disagreement"],
+        dashboard_intelligence: "/api/intelligence",
+        current_snapshot_ndjson_gz: "/api/v1/snapshot?key=YOUR_KEY&format=ndjson&gzip=1",
+        current_snapshot_csv_gz: "/api/v1/snapshot?key=YOUR_KEY&format=csv&gzip=1",
+        frozen_bulk_download: "/dataset/all.ndjson.gz",
+      },
+      intelligence: {
+        method_version: "ledger-intelligence-1.1.0",
+        note: "Derived narrative/genealogy/attribution labels carry method, denominator and confidence fields. Country is ingest/checker scope; Indian state values are text mentions.",
+        licence: "CC-BY-NC-4.0; ClaimReview-derived rows CC BY-NC-SA 4.0",
       },
     });
   } catch (e) {

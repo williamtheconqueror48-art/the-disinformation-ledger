@@ -6,7 +6,7 @@
 [![Data License: CC BY-NC 4.0](https://img.shields.io/badge/Data%20License-CC%20BY--NC%204.0-b91c1c.svg)](LICENSE-DATA)
 [![Live dashboard](https://img.shields.io/badge/Live-the--disinformation--ledger.vercel.app-1a1a1a.svg)](https://the-disinformation-ledger.vercel.app)
 
-An open investigative-accountability database of **104,217 fact-checked
+An open investigative-accountability database of **108,727+ fact-checked
 political disinformation claims** across **14 countries** and **493 tracked
 public figures**. Every verdict in this ledger is attributed to a **named,
 independent third-party fact-checker** with a working source link. We
@@ -36,7 +36,7 @@ See [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) for the full standard.
 ## What's in the dataset
 
 `data/MASTER_GLOBAL.csv` is the canonical source. The built, queryable dataset
-covers **104,217 claims across 14 countries**, attributed to **120+ named
+covers **108,727 claims across 14 countries** at the December 2026 revival (and grows daily), attributed to **170+ named
 fact-checkers**.
 
 | Country | Claims |
@@ -200,6 +200,43 @@ Do not commit unsourced assertions, editorialised verdicts, or claims you have
 adjudicated yourself.
 
 ---
+
+## Intelligence layer
+
+The additive intelligence layer preserves the original board and theme while
+materialising derived analytics in Neon:
+
+- **Daily ingestion:** MartinoMensio ClaimReview daily snapshot delta is the
+  primary source (CC BY-NC-SA 4.0, provenance and raw-record hash per row).
+  Google Fact Check Tools is an incremental gap-filler and soft-skips with an
+  explicit `pending_api_key` status when no key is configured. Duke
+  Fact-Check Insights remains `pending_registration` and is used only as a
+  coverage benchmark until its terms are verified. PIB Fact Check is tagged
+  `state_official`, separated from independent checkers, and has no automated
+  feed because no public PIB Fact Check API/feed was verified.
+- **Claim genealogy:** exact normalised fingerprints, appearance URLs and
+  MinHash-band/rare-shingle candidates verified by shingle/token similarity;
+  shared appearances require textual corroboration. Clusters are
+  probable claim families with mutations, first/last checked, maximum gap,
+  resurgence score and checker disagreement. Correction latency uses
+  positive date gaps only and excludes zero gaps where the historical corpus
+  copies the check date into the claim-date field.
+- **Claimant attribution:** generic/platform actors are separated from named
+  actors; tracked-figure aliases resolve exactly. Shares use
+  fact-checker-selected Ledger rows as denominators, never population
+  prevalence or posting frequency.
+- **Narratives:** transparent multi-label keyword rules with matched terms
+  stored per claim; timeline river, country/checker spread, co-occurrence
+  network and checker-by-verdict matrix are derived from those labels.
+- **India depth:** script profile, language basis, checker-by-script matrix,
+  state-name mentions (not origin or audience geography), election-watch
+  mentions and the separated PIB state-source panel.
+- **Evidence:** canonical source/post/archive URLs, appearances, metadata
+  hash for every row, raw-record hash where supplied, and content hash only
+  where a source page was actually fetched and sampled.
+- **API/downloads:** `/api/intelligence`, `/api/v1/intelligence?view=…`, and
+  dynamic `/api/v1/snapshot?format=ndjson|csv&gzip=1`. The static
+  `/dataset/all.ndjson.gz` remains the frozen historical snapshot.
 
 ## License
 
